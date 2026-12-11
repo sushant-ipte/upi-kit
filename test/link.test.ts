@@ -39,7 +39,7 @@ describe('buildUpiLink', () => {
   });
 
   it('needs only the payee address', () => {
-    expect(buildUpiLink({ payeeVpa: '9876543210@upi' })).toBe('upi://pay?pa=9876543210@upi&cu=INR');
+    expect(buildUpiLink({ payeeVpa: '0000000000@upi' })).toBe('upi://pay?pa=0000000000@upi&cu=INR');
   });
 
   it('trims whitespace around values', () => {
@@ -114,7 +114,7 @@ describe('validation errors', () => {
 
   it('isValidVpa', () => {
     expect(isValidVpa('name.surname-1_x@okbank')).toBe(true);
-    expect(isValidVpa('9876543210@upi')).toBe(true);
+    expect(isValidVpa('0000000000@upi')).toBe(true);
     expect(isValidVpa('@bank')).toBe(false);
     expect(isValidVpa('name@')).toBe(false);
   });
